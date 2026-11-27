@@ -44,6 +44,16 @@ onGrantAccess={async (u) => {
 }}
 ```
 
+### Notes are Markdown
+
+Sticky and paper notes render their text as Markdown (`markdown.tsx`, no dependencies). The renderer builds
+React elements, never HTML, so note text can't inject markup. Double-clicking a note shows the raw text again.
+
+Supported: `#` headings, **bold**, *italic*, ~~strike~~, ==highlight==, `code`, `[links](https://…)` and bare
+`https://` links (other link schemes are shown as plain text), `-`/`1.` lists (indent to nest), `- [ ]` / `- [x]`
+tasks, `>` quotes, fenced code blocks and `---` dividers. Single line breaks are kept, so plain-text notes look
+the same as before. Ticking a task checkbox on the board rewrites that line of the note's text and saves it.
+
 ## Storage
 
 Everything is saved with the existing `Item` model; position, size, rotation and stacking order live in
