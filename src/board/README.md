@@ -13,8 +13,6 @@ import BoardPage from './board';
 <BoardPage boardId={id} onHome={fn} /> // controlled by a router
 ```
 
-`App.jsx` currently renders it for any `/board…` URL.
-
 ### Signing in
 
 `App.tsx` routes `/board/:boardId?` here, behind the login page's `RequireLogin`. After logging in, the
@@ -31,18 +29,18 @@ going to `/`, the login page. Signing out from the user menu does the same.
 ### Sharing
 
 The **Share** button in the top bar opens `components/ShareModal.tsx`. It finds an account by email with
-`GET /api/users/search?email=` (on the backend's `sam-crud` branch) and shows whether that person already
+`GET /api/users/search?email=` and shows whether that person already
 has access (`board.ownerId` / `board.userIds`).
 
-The backend has no endpoint yet that adds someone to a board, so **Give edit access** is disabled.
-Possible Example Endpoint:
+### Notes are Markdown
 
-```tsx
-onGrantAccess={async (u) => {
-  const { board } = await api.addBoardMember(boardId, u.id); // new endpoint
-  /* update the board in useBoard so the member list refreshes */
-}}
-```
+Sticky and paper notes render their text as Markdown (`markdown.tsx`, no dependencies). The renderer builds
+React elements, never HTML, so note text can't inject markup. Double-clicking a note shows the raw text again.
+
+Supported: `#` headings, **bold**, *italic*, ~~strike~~, ==highlight==, `code`, `[links](https://…)` and bare
+`https://` links (other link schemes are shown as plain text), `-`/`1.` lists (indent to nest), `- [ ]` / `- [x]`
+tasks, `>` quotes, fenced code blocks and `---` dividers. Single line breaks are kept, so plain-text notes look
+the same as before. Ticking a task checkbox on the board rewrites that line of the note's text and saves it.
 
 ## Storage
 

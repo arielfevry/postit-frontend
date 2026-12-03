@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { NoteContent } from '../../types';
+import Markdown, { toggleTaskLine } from '../../markdown';
 
 interface Props {
   content: NoteContent;
@@ -30,7 +31,7 @@ export default function NoteBody({ content, editing, onText, onDone }: Props) {
           ref={ref}
           className="pb-note__input"
           value={content.text}
-          placeholder="Write something…"
+          placeholder="Write something… (Markdown works: **bold**, - lists, - [ ] tasks)"
           onChange={(e) => onText(e.target.value)}
           onBlur={onDone}
           onPointerDown={(e) => e.stopPropagation()}
@@ -43,7 +44,12 @@ export default function NoteBody({ content, editing, onText, onDone }: Props) {
         />
       ) : (
         <div className="pb-note__text">
-          {content.text || <span className="pb-note__placeholder">Double-click to write</span>}
+          {content.text.trim() ? (
+            // ticking a "- [ ]" checkbox rewrites that line of the note's text
+            <Markdown source={content.text} onToggleTask={(lineNo) => onText(toggleTaskLine(content.text, lineNo))} />
+          ) : (
+            <span className="pb-note__placeholder">Double-click to write</span>
+          )}
         </div>
       )}
     </div>

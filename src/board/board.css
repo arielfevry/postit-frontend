@@ -664,6 +664,9 @@ body.pb-interacting {
   font-size: 19px;
   line-height: 1.25;
   color: #2a2420;
+  /* Patrick Hand only has a regular style, and index.css turns off font-synthesis
+     for the whole page; without this, Markdown bold, italics and headings look like plain text. */
+  font-synthesis: weight style;
 }
 .pb-note--sticky {
   padding: 22px 16px 14px;
@@ -715,6 +718,138 @@ body.pb-interacting {
 }
 .pb-note__placeholder {
   color: rgba(42, 36, 32, 0.4);
+}
+.pb-note__text {
+  white-space: normal; /* the rendered Markdown handles its own line breaks */
+}
+
+/* ---- Markdown inside notes ---- */
+.pb-md > :first-child {
+  margin-top: 0;
+}
+.pb-md > :last-child {
+  margin-bottom: 0;
+}
+.pb-md p,
+.pb-md ul,
+.pb-md ol,
+.pb-md blockquote,
+.pb-md pre {
+  margin: 0 0 0.4em;
+}
+.pb-md h1,
+.pb-md h2,
+.pb-md h3,
+.pb-md h4,
+.pb-md h5,
+.pb-md h6 {
+  margin: 0.15em 0 0.3em;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: normal;
+  color: inherit;
+}
+.pb-md h1 { font-size: 1.45em; }
+.pb-md h2 { font-size: 1.25em; }
+.pb-md h3 { font-size: 1.1em; }
+.pb-md h4,
+.pb-md h5,
+.pb-md h6 { font-size: 1em; }
+.pb-md ul,
+.pb-md ol {
+  padding-left: 1.2em;
+}
+.pb-md li > ul,
+.pb-md li > ol {
+  margin: 0.1em 0 0;
+}
+.pb-md-tasks {
+  list-style: none;
+  padding-left: 0;
+}
+.pb-md-tasks .pb-md-tasks {
+  padding-left: 1.2em;
+}
+.pb-md-task {
+  position: relative;
+  padding-left: 1.35em;
+}
+.pb-md-check {
+  position: absolute;
+  left: 0;
+  top: 0.28em;
+  width: 0.85em;
+  height: 0.85em;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.pb-md-check[aria-checked='true'] {
+  background: currentColor;
+}
+.pb-md-check[aria-checked='true']::after {
+  content: '';
+  position: absolute;
+  left: 28%;
+  top: 6%;
+  width: 34%;
+  height: 62%;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.pb-md-check:focus-visible {
+  outline: 2px solid var(--pb-select);
+  outline-offset: 1px;
+}
+.pb-md-task.is-done > .pb-md-task__text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.pb-md blockquote {
+  padding-left: 0.6em;
+  border-left: 3px solid rgba(42, 36, 32, 0.3);
+  color: rgba(42, 36, 32, 0.8);
+}
+.pb-md code {
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+  background: rgba(42, 36, 32, 0.08);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78em;
+}
+.pb-md pre {
+  padding: 0.4em 0.5em;
+  border-radius: 4px;
+  background: rgba(42, 36, 32, 0.08);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pb-md pre code {
+  padding: 0;
+  background: none;
+}
+.pb-md hr {
+  margin: 0.5em 0;
+  border: 0;
+  border-top: 1.5px solid rgba(42, 36, 32, 0.35);
+  opacity: 1;
+}
+.pb-md mark {
+  padding: 0 0.1em;
+  background: rgba(255, 214, 0, 0.55);
+  color: inherit;
+}
+.pb-md a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
 }
 
 /* ---- photos ---- */
